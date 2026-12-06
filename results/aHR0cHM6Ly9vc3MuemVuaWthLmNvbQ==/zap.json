@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
-	"@version": "2.17.0",
-	"@generated": "Sun, 8 Nov 2026 03:43:44",
-	"created": "2026-11-08T03:43:44.627797258Z",
+	"@version": "2.17.1",
+	"@generated": "Sun, 6 Dec 2026 05:02:09",
+	"created": "2026-12-06T05:02:09.540944338Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -106,7 +106,7 @@
 			"site": "https://oss.zenika.com",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "90"
+			"statistic": "91"
 		}
 	],
 	"site":[ 
@@ -127,7 +127,7 @@
 					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
 					"instances":[ 
 						{
-							"id": "11",
+							"id": "19",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -137,7 +137,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "76",
+							"id": "17",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
 							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=32&q=75",
 							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=32\u0026q=75",
 							"method": "GET",
@@ -147,17 +157,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "80",
-							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=64&q=75",
-							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=64\u0026q=75",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "1",
+							"id": "77",
 							"uri": "https://oss.zenika.com/robots.txt",
 							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
 							"method": "GET",
@@ -165,16 +165,26 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "https://oss.zenika.com/sitemap.xml",
+							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": true,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10020",
@@ -187,7 +197,7 @@
 					"desc": "<p>The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options.</p>",
 					"instances":[ 
 						{
-							"id": "8",
+							"id": "9",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -197,7 +207,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "106",
+							"id": "14",
 							"uri": "https://oss.zenika.com/",
 							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
@@ -214,7 +224,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
 					"cweid": "1021",
 					"wascid": "15",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "90004",
@@ -235,9 +245,19 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "1",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
 					"otherinfo": "",
@@ -257,7 +277,7 @@
 					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
 					"instances":[ 
 						{
-							"id": "41",
+							"id": "42",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -265,9 +285,19 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "1",
+					"count": "2",
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
 					"otherinfo": "",
@@ -297,9 +327,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "59",
-							"uri": "https://oss.zenika.com/_next/static/chunks/main-app-682b115844d0a6a0.js",
-							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/main-app-682b115844d0a6a0.js",
+							"id": "41",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "Cross-Origin-Resource-Policy",
 							"attack": "",
@@ -307,7 +337,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "52",
+							"id": "24",
 							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
@@ -317,7 +347,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "48",
+							"id": "54",
 							"uri": "https://oss.zenika.com/_next/static/media/22a5144ee8d83bca-s.p.woff2",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/22a5144ee8d83bca-s.p.woff2",
 							"method": "GET",
@@ -327,7 +357,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "55",
+							"id": "51",
 							"uri": "https://oss.zenika.com/_next/static/media/7d4881bb7e1bf84d-s.p.woff2",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/7d4881bb7e1bf84d-s.p.woff2",
 							"method": "GET",
@@ -338,7 +368,7 @@
 						}
 					],
 					"count": "5",
-					"systemic": true,
+					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
@@ -357,7 +387,7 @@
 					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
 					"instances":[ 
 						{
-							"id": "38",
+							"id": "37",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -367,7 +397,27 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "58",
+							"id": "38",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "https://oss.zenika.com/_next/static/chunks/61-03b1b3cbac66145c.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/61-03b1b3cbac66145c.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
 							"uri": "https://oss.zenika.com/_next/static/chunks/main-app-682b115844d0a6a0.js",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/main-app-682b115844d0a6a0.js",
 							"method": "GET",
@@ -377,29 +427,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "51",
+							"id": "23",
 							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "37",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						},
-						{
-							"id": "36",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -427,7 +457,7 @@
 					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
 					"instances":[ 
 						{
-							"id": "18",
+							"id": "33",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -437,7 +467,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "78",
+							"id": "31",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Next.js",
+							"otherinfo": ""
+						},
+						{
+							"id": "84",
 							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=32&q=75",
 							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=32\u0026q=75",
 							"method": "GET",
@@ -447,17 +487,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "82",
-							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=64&q=75",
-							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=64\u0026q=75",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "X-Powered-By: Next.js",
-							"otherinfo": ""
-						},
-						{
-							"id": "6",
+							"id": "79",
 							"uri": "https://oss.zenika.com/robots.txt",
 							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
 							"method": "GET",
@@ -467,7 +497,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "7",
+							"id": "69",
 							"uri": "https://oss.zenika.com/sitemap.xml",
 							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
 							"method": "GET",
@@ -481,10 +511,10 @@
 					"systemic": true,
 					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
 					"otherinfo": "",
-					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"reference": "<p>https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework/</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
 					"cweid": "497",
 					"wascid": "13",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10021",
@@ -497,7 +527,7 @@
 					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
 					"instances":[ 
 						{
-							"id": "74",
+							"id": "73",
 							"uri": "https://oss.zenika.com/_next/image?q=75&url=%2Fzenika-opensource-logo.png&w=64",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/image (q,url,w)",
 							"method": "GET",
@@ -511,10 +541,10 @@
 					"systemic": false,
 					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
 					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
-					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
 					"cweid": "693",
 					"wascid": "15",
-					"sourceid": "142"
+					"sourceid": "139"
 				},
 				{
 					"pluginid": "10094",
@@ -527,7 +557,7 @@
 					"desc": "<p>Base64 encoded data was disclosed by the application/web server. Note: in the interests of performance not all base64 strings in the response were analyzed individually, the entire response should be looked at by the analyst/security team/developer(s).</p>",
 					"instances":[ 
 						{
-							"id": "84",
+							"id": "85",
 							"uri": "https://oss.zenika.com/_next/image?q=75&url=%2Fpromote-opensource.jpeg&w=3840",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/image (q,url,w)",
 							"method": "GET",
@@ -544,7 +574,7 @@
 					"reference": "<p>https://projects.webappsec.org/w/page/13246936/Information%20Leakage</p>",
 					"cweid": "319",
 					"wascid": "13",
-					"sourceid": "146"
+					"sourceid": "147"
 				},
 				{
 					"pluginid": "10109",
@@ -557,7 +587,7 @@
 					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
 					"instances":[ 
 						{
-							"id": "15",
+							"id": "26",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -567,7 +597,17 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "77",
+							"id": "25",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 underline-offset-4 hover:underline h-10 text-accent hover:text-accent/80 p-0\" href=\"\">Access Resource<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link ml-2 h-4 w-4\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "83",
 							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=32&q=75",
 							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=32\u0026q=75",
 							"method": "GET",
@@ -577,17 +617,7 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "81",
-							"uri": "https://oss.zenika.com/%2Fzenika-opensource-logo.png&w=64&q=75",
-							"nodeName": "https:\/\/oss.zenika.com\/\/zenika-opensource-logo.png\u0026w=64\u0026q=75",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "<script src=\"/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\" async=\"\"></script>",
-							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
-						},
-						{
-							"id": "2",
+							"id": "78",
 							"uri": "https://oss.zenika.com/robots.txt",
 							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
 							"method": "GET",
@@ -597,7 +627,7 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "3",
+							"id": "67",
 							"uri": "https://oss.zenika.com/sitemap.xml",
 							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
 							"method": "GET",
@@ -614,7 +644,7 @@
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "20"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10015",
@@ -627,7 +657,7 @@
 					"desc": "<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>",
 					"instances":[ 
 						{
-							"id": "10",
+							"id": "18",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -637,7 +667,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "107",
+							"id": "16",
 							"uri": "https://oss.zenika.com/",
 							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
@@ -654,7 +684,7 @@
 					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</p><p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control</p><p>https://grayduck.mn/2021/09/13/cache-control-recommendations/</p>",
 					"cweid": "525",
 					"wascid": "13",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10050",
@@ -667,53 +697,53 @@
 					"desc": "<p>The content was retrieved from a shared cache. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "16",
+							"id": "29",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "Age: 2878311",
+							"evidence": "Age: 5302217",
 							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
 						},
 						{
-							"id": "17",
-							"uri": "https://oss.zenika.com",
-							"nodeName": "https:\/\/oss.zenika.com",
+							"id": "28",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "Age: 2878312",
+							"evidence": "Age: 5302217",
 							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
 						},
 						{
-							"id": "46",
+							"id": "4",
+							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Age: 0",
+							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
+						},
+						{
+							"id": "52",
 							"uri": "https://oss.zenika.com/_next/static/media/22a5144ee8d83bca-s.p.woff2",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/22a5144ee8d83bca-s.p.woff2",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "Age: 120",
+							"evidence": "Age: 0",
 							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
 						},
 						{
-							"id": "5",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "49",
+							"uri": "https://oss.zenika.com/_next/static/media/7d4881bb7e1bf84d-s.p.woff2",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/7d4881bb7e1bf84d-s.p.woff2",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "Age: 2878312",
-							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
-						},
-						{
-							"id": "4",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Age: 2878312",
+							"evidence": "Age: 0",
 							"otherinfo": "The presence of the 'Age' header indicates that a HTTP/1.1 compliant caching server is in use."
 						}
 					],
@@ -737,7 +767,7 @@
 					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
 					"instances":[ 
 						{
-							"id": "22",
+							"id": "7",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -747,9 +777,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "31",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "12",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Dest",
 							"attack": "",
@@ -757,9 +787,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "28",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
+							"id": "2",
+							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
 							"param": "Sec-Fetch-Dest",
 							"attack": "",
@@ -774,7 +804,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "90005",
@@ -787,7 +817,7 @@
 					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
 					"instances":[ 
 						{
-							"id": "21",
+							"id": "6",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -797,9 +827,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "30",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "11",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Mode",
 							"attack": "",
@@ -807,9 +837,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "27",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
+							"id": "1",
+							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
 							"param": "Sec-Fetch-Mode",
 							"attack": "",
@@ -824,7 +854,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "90005",
@@ -837,7 +867,7 @@
 					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
 					"instances":[ 
 						{
-							"id": "20",
+							"id": "5",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -847,9 +877,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "26",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "10",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "Sec-Fetch-Site",
 							"attack": "",
@@ -857,9 +887,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "25",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
+							"id": "0",
+							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
 							"param": "Sec-Fetch-Site",
 							"attack": "",
@@ -874,7 +904,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "90005",
@@ -887,7 +917,7 @@
 					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
 					"instances":[ 
 						{
-							"id": "23",
+							"id": "8",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -897,9 +927,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "32",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "13",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
 							"method": "GET",
 							"param": "Sec-Fetch-User",
 							"attack": "",
@@ -907,9 +937,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "29",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
+							"id": "3",
+							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
 							"param": "Sec-Fetch-User",
 							"attack": "",
@@ -924,7 +954,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "1"
+					"sourceid": "6"
 				},
 				{
 					"pluginid": "10049",
@@ -937,7 +967,7 @@
 					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
 					"instances":[ 
 						{
-							"id": "24",
+							"id": "34",
 							"uri": "https://oss.zenika.com",
 							"nodeName": "https:\/\/oss.zenika.com",
 							"method": "GET",
@@ -947,7 +977,17 @@
 							"otherinfo": "The response is stale, and stale responses are not configured to be re-validated or blocked, using the 'must-revalidate', 'proxy-revalidate', 's-maxage', or 'max-age' response 'Cache-Control' directives."
 						},
 						{
-							"id": "50",
+							"id": "32",
+							"uri": "https://oss.zenika.com/",
+							"nodeName": "https:\/\/oss.zenika.com\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "The response is stale, and stale responses are not configured to be re-validated or blocked, using the 'must-revalidate', 'proxy-revalidate', 's-maxage', or 'max-age' response 'Cache-Control' directives."
+						},
+						{
+							"id": "22",
 							"uri": "https://oss.zenika.com/_next/static/chunks/webpack-f74eead0ea83e6da.js",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/chunks\/webpack-f74eead0ea83e6da.js",
 							"method": "GET",
@@ -957,7 +997,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "47",
+							"id": "53",
 							"uri": "https://oss.zenika.com/_next/static/media/22a5144ee8d83bca-s.p.woff2",
 							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/22a5144ee8d83bca-s.p.woff2",
 							"method": "GET",
@@ -967,24 +1007,14 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "35",
-							"uri": "https://oss.zenika.com/robots.txt",
-							"nodeName": "https:\/\/oss.zenika.com\/robots.txt",
+							"id": "50",
+							"uri": "https://oss.zenika.com/_next/static/media/7d4881bb7e1bf84d-s.p.woff2",
+							"nodeName": "https:\/\/oss.zenika.com\/_next\/static\/media\/7d4881bb7e1bf84d-s.p.woff2",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "",
-							"otherinfo": "The response is stale, and stale responses are not configured to be re-validated or blocked, using the 'must-revalidate', 'proxy-revalidate', 's-maxage', or 'max-age' response 'Cache-Control' directives."
-						},
-						{
-							"id": "34",
-							"uri": "https://oss.zenika.com/sitemap.xml",
-							"nodeName": "https:\/\/oss.zenika.com\/sitemap.xml",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "The response is stale, and stale responses are not configured to be re-validated or blocked, using the 'must-revalidate', 'proxy-revalidate', 's-maxage', or 'max-age' response 'Cache-Control' directives."
+							"evidence": "max-age=31536000",
+							"otherinfo": ""
 						}
 					],
 					"count": "5",
@@ -994,7 +1024,7 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "1"
+					"sourceid": "6"
 				}
 			]
 		}
